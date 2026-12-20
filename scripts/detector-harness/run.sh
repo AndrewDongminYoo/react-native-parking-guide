@@ -41,10 +41,10 @@ for layout in nhwc nchw; do
 	for orientation in 1 6 5; do
 		result=$("${out}/harness" --pixel-buffer 204 102 51 "${orientation}" \
 			"${root}/fixtures/detector/detector-${layout}.mlpackage") || {
-			echo "FAIL pixel buffer ${layout}/${orientation}: ${result}"
-			status=1
-			continue
-		}
+				echo "FAIL pixel buffer ${layout}/${orientation}: ${result}"
+				status=1
+				continue
+			}
 		if printf '%s' "${result}" | ORIENTATION=${orientation} /usr/bin/python3 -c '
 import json, os, sys
 o = json.load(sys.stdin)
