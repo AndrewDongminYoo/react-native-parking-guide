@@ -42,7 +42,9 @@ describe('judgeParking', () => {
   });
 
   it('runs the detector on the photo and the configured model', async () => {
-    const detect = jest.fn(async () => tensors(0.9));
+    const detect = jest.fn(async (_photoPath: string, _modelUri: string) =>
+      tensors(0.9),
+    );
     await judgeParking(PHOTO, 'kickboard', '/models/detector.tflite', detect);
     expect(detect).toHaveBeenCalledWith(
       '/tmp/photo.jpg',
